@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, CloseIcon, SearchIcon } from "./icons";
 
 type RecordItem = {
   id: number;
@@ -198,8 +199,8 @@ export default function Home() {
           <h1>O bronze guarda<br/><em>muitas vozes.</em></h1>
           <p className="hero-intro">Um memorial vivo dos sinos, dos toques e das pessoas que fazem esse patrimônio ressoar.</p>
           <div className="hero-actions">
-            <a className="primary-button" href="#acervo">Explorar o acervo <span aria-hidden="true">↘</span></a>
-            <a className="text-link" href="#projeto">Conheça a pesquisa <span aria-hidden="true">→</span></a>
+            <a className="primary-button" href="#acervo">Explorar o acervo <span aria-hidden="true"><ArrowDownRight /></span></a>
+            <a className="text-link" href="#projeto">Conheça a pesquisa <span aria-hidden="true"><ArrowRight /></span></a>
           </div>
         </div>
         <div className="hero-note"><span>01</span><p>Madeira, bronze,<br/>memória e som.</p></div>
@@ -227,7 +228,7 @@ export default function Home() {
           <label className="search-box">
             <span className="sr-only">Buscar no acervo</span>
             <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar por igreja, cidade ou tema" />
-            <span aria-hidden="true">⌕</span>
+            <span aria-hidden="true"><SearchIcon /></span>
           </label>
         </div>
         <div className="filter-row" aria-label="Filtrar acervo">
@@ -236,7 +237,7 @@ export default function Home() {
         <div className="record-grid">
           {visibleRecords.map((record) => (
             <button className="record-card" key={record.id} onClick={(event) => { triggerRef.current = event.currentTarget; setSelected(record); }} aria-haspopup="dialog" style={{"--accent": record.accent} as React.CSSProperties}>
-              <div className="record-image"><img src={record.image} alt="" /><span>{record.kind}</span><i aria-hidden="true">↗</i></div>
+              <div className="record-image"><img src={record.image} alt="" /><span>{record.kind}</span><i aria-hidden="true"><ArrowUpRight size={16} /></i></div>
               <div className="record-body"><p>{record.city} · {record.year}</p><h3>{record.title}</h3><span>{record.place}</span></div>
             </button>
           ))}
@@ -267,7 +268,7 @@ export default function Home() {
           <p className="section-kicker">Território em escuta</p>
           <h2>Duas cidades.<br/>Muitos modos<br/>de ressoar.</h2>
           <p>A pesquisa observa como Ouro Preto e Mariana, separadas por poucos quilômetros, constroem relações próprias com o Toque dos Sinos e o Ofício de Sineiro.</p>
-          <a href="#acervo" className="text-link light">Percorrer registros <span>→</span></a>
+          <a href="#acervo" className="text-link light">Percorrer registros <span><ArrowRight /></span></a>
         </div>
         <div className="territory-maps" aria-label="Contornos territoriais oficiais de Ouro Preto e Mariana">
           {cityMaps.map((city) => (
@@ -309,7 +310,7 @@ export default function Home() {
 
       <section className="contribute" id="colabore">
         <div><p className="section-kicker">Acervo colaborativo</p><h2>Uma memória também<br/>pode começar com você.</h2></div>
-        <div><p>Tem uma fotografia, gravação, documento ou história ligada aos sinos de Ouro Preto e Mariana? Ajude a ampliar este memorial.</p><a className="primary-button dark" href="mailto:pedro.roque@ufv.br?subject=Contribui%C3%A7%C3%A3o%20para%20o%20acervo%20Mem%C3%B3ria%20Sineira">Quero contribuir <span>↗</span></a><small>Todo material passa por identificação, autorização de uso e curadoria.</small></div>
+        <div><p>Tem uma fotografia, gravação, documento ou história ligada aos sinos de Ouro Preto e Mariana? Ajude a ampliar este memorial.</p><a className="primary-button dark" href="mailto:pedro.roque@ufv.br?subject=Contribui%C3%A7%C3%A3o%20para%20o%20acervo%20Mem%C3%B3ria%20Sineira">Quero contribuir <span><ArrowUpRight /></span></a><small>Todo material passa por identificação, autorização de uso e curadoria.</small></div>
       </section>
 
       <footer>
@@ -321,7 +322,7 @@ export default function Home() {
       {selected && (
         <div className="modal-backdrop" role="presentation" onMouseDown={() => setSelected(null)}>
           <article className="record-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" ref={modalRef} onMouseDown={(event) => event.stopPropagation()}>
-            <button className="close-button" onClick={() => setSelected(null)} aria-label="Fechar ficha">×</button>
+            <button className="close-button" onClick={() => setSelected(null)} aria-label="Fechar ficha"><CloseIcon /></button>
             <img src={selected.image} alt="" />
             <div className="modal-copy"><p className="section-kicker">{selected.kind} · {selected.city}</p><h2 id="modal-title">{selected.title}</h2><h3>{selected.place}</h3><p>{selected.description}</p><dl><div><dt>Tipo de registro</dt><dd>{selected.meta}</dd></div><div><dt>Período</dt><dd>{selected.year}</dd></div></dl><p className="prototype-note">Ficha demonstrativa do acervo piloto. Os dados de catalogação serão ampliados durante a pesquisa.</p></div>
           </article>

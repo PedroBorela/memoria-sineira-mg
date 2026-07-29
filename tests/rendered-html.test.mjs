@@ -162,6 +162,30 @@ test("wires the record cards and the mobile nav for assistive tech", async () =>
   assert.doesNotMatch(html, /class="record-card card-\d/);
 });
 
+test("draws its affordances as SVG icons, not symbol glyphs", async () => {
+  const html = await renderedHtml();
+
+  // ↘ → ↗ ⌕ × used to be rendered as text. They must not come back.
+  for (const glyph of ["↘", "→", "↗", "⌕", "×"]) {
+    assert.ok(!html.includes(glyph), `symbol glyph back in output: ${glyph}`);
+  }
+
+  // Hero (2), search (1), one per record card (4), territory (1), contribute (1).
+  assert.equal(countMatches(html, /<svg class="icon"/g), 9);
+
+  // Decorative throughout: the surrounding link or button carries the name.
+  assert.equal(
+    countMatches(html, /<svg class="icon"[^>]*aria-hidden="true"/g),
+    countMatches(html, /<svg class="icon"/g),
+  );
+
+  // Typography stays typography: separators, dashes and the pull quote.
+  assert.ok(html.includes("Ouro Preto<!-- --> · <!-- -->Acervo piloto"));
+  assert.ok(html.includes("—"));
+  assert.ok(html.includes("“"));
+  assert.ok(html.includes("© 2026"));
+});
+
 test("credits the research in the footer", async () => {
   const html = await renderedHtml();
 
